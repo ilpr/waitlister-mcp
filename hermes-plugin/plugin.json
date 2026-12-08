@@ -1,0 +1,43 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "waitlister",
+  "version": "1.5.0",
+  "description": "Create product-launch waitlists, publish hosted landing pages and manage signups from Hermes.",
+  "author": {
+    "name": "Waitlister",
+    "url": "https://waitlister.me"
+  },
+  "homepage": "https://waitlister.me/docs/mcp",
+  "repository": "https://github.com/ilpr/waitlister-mcp",
+  "license": "MIT",
+  "keywords": [
+    "waitlister",
+    "waitlist",
+    "waitlist landing page",
+    "pre-launch signups",
+    "referral waitlist",
+    "launch page",
+    "early access signups"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "waitlister": {
+          "trust": "untrusted",
+          "costs": {
+            "generate_landing_page": 1
+          },
+          "cost_unit": "AI credits"
+        }
+      },
+      "config_schema": {
+        "account_key": {
+          "type": "secret",
+          "env": "WAITLISTER_ACCOUNT_KEY",
+          "label": "Waitlister account key",
+          "description": "Create one in Waitlister under Settings → API keys. It starts with wl_acct_ and works on every plan. Saving it restarts the Waitlister tools with the new key."
+        }
+      }
+    }
+  }
+}

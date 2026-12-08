@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "waitlister": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@waitlister/mcp@1.5.0"],
+      "cwd": "${PLUGIN_DATA}",
+      "env": {
+        "WAITLISTER_ACCOUNT_KEY": "${WAITLISTER_ACCOUNT_KEY}"
+      }
+    }
+  }
+}
